@@ -20,6 +20,7 @@
     "buyertoopoor": "Alıcının yeterli parası yok",
     "nofinanced": "Finanse edilmiş aracın yok",
     "financed": "Bu araç finanse edilmiş",
+    "payment_overdue": "Bu aracın ödemesi gecikmiş, bu yüzden onu satamaz veya hediye edemezsin",
     "buyerdeclined": "Oyuncu işlemi reddetti",
     "selftransfer": "Kendine transfer yapamazsın",
     "sale_changed": "Tekliften sonra bir şeyler değiştiği için satış iptal edildi",

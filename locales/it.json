@@ -20,6 +20,7 @@
     "buyertoopoor": "L'acquirente non ha abbastanza soldi",
     "nofinanced": "Non hai veicoli finanziati",
     "financed": "Questo veicolo è finanziato",
+    "payment_overdue": "Un pagamento per questo veicolo è scaduto, quindi non puoi venderlo né regalarlo",
     "buyerdeclined": "Il giocatore ha rifiutato la transazione",
     "selftransfer": "Non puoi trasferire a te stesso",
     "sale_changed": "La vendita è stata annullata perché qualcosa è cambiato dopo l'offerta",

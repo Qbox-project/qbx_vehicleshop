@@ -20,6 +20,7 @@
         "buyertoopoor": "購入者のお金が足りません",
         "nofinanced": "ローン中の車両がありません",
         "financed": "この車はローン中です",
+        "payment_overdue": "この車両は支払い期限を過ぎているため、売却も譲渡もできません",
         "buyerdeclined": "プレイヤーがトランザクションを拒否しました",
         "selftransfer": "自分自身には譲渡できません",
         "sale_changed": "提示後に状況が変わったため、売買は中止されました",
