@@ -37,8 +37,8 @@
         "earned_commission": "手数料として $ %s を獲得しました",
         "gifted": "車両を贈りました",
         "received_gift": "車両を贈られました",
-        "soldfor": "車両を $",
-        "boughtfor": "車両を $"
+        "soldfor": "車両を売却しました。価格：$",
+        "boughtfor": "車両を購入しました。価格：$"
     },
     "menus": {
         "vehHeader_header": "車両オプション",

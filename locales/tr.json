@@ -37,8 +37,8 @@
     "earned_commission": "Komisyon olarak $%s kazandın",
     "gifted": "Aracını hediye ettin",
     "received_gift": "Sana hediye olarak bir araç verildi",
-    "soldfor": "Aracını $'ya sattın",
-    "boughtfor": "Bir aracı $'ya satın aldın"
+    "soldfor": "Aracını sattın. Fiyat: $",
+    "boughtfor": "Bir araç satın aldın. Fiyat: $"
   },
   "menus": {
     "vehHeader_header": "Araç Seçenekleri",

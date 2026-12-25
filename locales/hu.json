@@ -37,8 +37,8 @@
         "earned_commission": "$ %s jutalékot kerestél",
         "gifted": "Elajándékoztad a járműved",
         "received_gift": "Ajándékba kaptál egy járművet",
-        "soldfor": "Eladtad a járműved $",
-        "boughtfor": "Vásároltál egy járművet $"
+        "soldfor": "Eladtad a járművedet. Ár: $",
+        "boughtfor": "Vásároltál egy járművet. Ár: $"
     },
     "menus": {
         "vehHeader_header": "Jármű lehetőségek",
