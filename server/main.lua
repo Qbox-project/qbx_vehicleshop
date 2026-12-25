@@ -39,7 +39,8 @@ RegisterNetEvent('qbx_vehicleshop:server:testDrive', function(vehicle)
     if not sharedConfig.enableTestDrive then return end
     local src = source
 
-    if Player(src).state.isInTestDrive then
+    local isSpawning = testDrives[src] and not testDrives[src].netId
+    if isSpawning or Player(src).state.isInTestDrive then
         return exports.qbx_core:Notify(src, locale('error.testdrive_alreadyin'), 'error')
     end
 
@@ -64,22 +65,31 @@ RegisterNetEvent('qbx_vehicleshop:server:testDrive', function(vehicle)
     local testDrive = shop.testDrive
     local plate = 'TEST'..lib.string.random('1111')
 
-    local netId = SpawnVehicle(src, {
-        modelName = vehicle,
-        coords = coords,
-        plate = plate
-    })
-    if not netId then
-        return exports.qbx_core:Notify(src, locale('error.delivery_failed'), 'error')
-    end
-
     local session = {
-        netId = netId,
         endBehavior = testDrive.endBehavior,
         returnLocation = shop.returnLocation
     }
     testDrives[src] = session
 
+    local success, netId = pcall(SpawnVehicle, src, {
+        modelName = vehicle,
+        coords = coords,
+        plate = plate
+    })
+    local isActive = testDrives[src] == session
+    if not success or not netId then
+        if not success then lib.print.error(netId) end
+        if isActive then testDrives[src] = nil end
+        return exports.qbx_core:Notify(src, locale('error.delivery_failed'), 'error')
+    end
+
+    if not isActive then
+        local entity = NetworkGetEntityFromNetworkId(netId)
+        if DoesEntityExist(entity) then DeleteEntity(entity) end
+        return
+    end
+
+    session.netId = netId
     Player(src).state:set('isInTestDrive', testDrive.limit, true)
     SetTimeout(testDrive.limit * 60000, function()
         if testDrives[src] ~= session then return end
