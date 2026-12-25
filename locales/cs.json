@@ -20,6 +20,7 @@
         "buyertoopoor": "Kupujuci nema dostatek financi",
         "nofinanced": "Nemas zadne vozidlo na splatky",
         "financed": "This vehicle is financed",
+        "payment_overdue": "Splátka za toto vozidlo je po splatnosti, proto ho nemůžeš prodat ani darovat",
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "Prodej byl zrušen, protože se od nabídky něco změnilo",

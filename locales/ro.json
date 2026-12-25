@@ -20,6 +20,7 @@
         "buyertoopoor": "Cumpărătorul nu are suficienți bani",
         "nofinanced": "Nu ai vehicule finanțate",
         "financed": "Acest vehicul este finanțat",
+        "payment_overdue": "O plată pentru acest vehicul este restantă, așa că nu îl poți vinde sau dărui",
         "buyerdeclined": "Jucătorul a refuzat tranzacția",
         "selftransfer": "Nu poți transfera către tine însuți",
         "sale_changed": "Vânzarea a fost anulată deoarece ceva s-a schimbat după ofertă",

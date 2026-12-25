@@ -20,6 +20,7 @@
         "buyertoopoor": "A vásárlónak nem áll rendelkezésre elegendő fizető eszköze",
         "nofinanced": "Nincsen hitelezett járműved",
         "financed": "Ez a jármű hitelezett",
+        "payment_overdue": "A jármű egyik törlesztőrészlete lejárt, ezért nem adhatod el és nem ajándékozhatod el",
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "Az eladás megszakadt, mert az ajánlat óta valami megváltozott",

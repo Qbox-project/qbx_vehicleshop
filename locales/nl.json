@@ -20,6 +20,7 @@
         "buyertoopoor": "De koper heeft onvoldoende saldo",
         "nofinanced": "Je hebt geen gefinancierde voertuigen",
         "financed": "Dit voertuig is gefinancierd",
+        "payment_overdue": "Een betaling voor dit voertuig is te laat, dus je kunt het niet verkopen of weggeven",
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "De verkoop is geannuleerd omdat er na het aanbod iets is veranderd",

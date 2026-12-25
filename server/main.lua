@@ -420,6 +420,11 @@ lib.addCommand('transfervehicle', {
         return exports.qbx_core:Notify(source, locale('error.playertoofar'), 'error')
     end
 
+    local financeData = isFinanced and financeStorage.fetchFinancedVehicleEntityById(vehicleId) or nil
+    if isFinanced and not financeData then
+        return exports.qbx_core:Notify(source, locale('error.payment_overdue'), 'error')
+    end
+
     local targetcid = target.PlayerData.citizenid
     local model, plate = GetEntityModel(vehicle), GetVehicleNumberPlateText(vehicle)
 
@@ -429,9 +434,7 @@ lib.addCommand('transfervehicle', {
         saleTimeout[source] = false
     end)
 
-    local financeData
-    if isFinanced then
-        financeData = financeStorage.fetchFinancedVehicleEntityById(vehicleId)
+    if financeData then
         local confirmFinance = lib.callback.await('qbx_vehicleshop:client:confirmFinance', buyerId, financeData)
         if confirmFinance ~= 'confirm' then
             return exports.qbx_core:Notify(source, locale('error.buyerdeclined'), 'error')
