@@ -570,7 +570,7 @@ RegisterNetEvent('qbx_vehicleshop:client:swapVehicle', function(data)
 
     dataTargetVehicle.vehicle = data.toVehicle
     vehPoint.model = data.toVehicle
-    if vehPoint.currentDistance <= vehPoint.distance then
+    if vehPoint.currentDistance then
         vehPoint:onExit()
         vehPoint:onEnter()
     end
