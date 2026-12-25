@@ -37,8 +37,8 @@
         "earned_commission": "Du hast $%s Provision verdient",
         "gifted": "Du hast dein Fahrzeug verschenkt",
         "received_gift": "Dir wurde ein Fahrzeug geschenkt",
-        "soldfor": "Du hast dein Fahrzeug für € verkauft",
-        "boughtfor": "Du hast ein Fahrzeug für € gekauft"
+        "soldfor": "Du hast dein Fahrzeug verkauft. Preis: €",
+        "boughtfor": "Du hast ein Fahrzeug gekauft. Preis: €"
     },
     "menus": {
         "vehHeader_header": "Fahrzeugoptionen",
