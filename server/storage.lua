@@ -34,9 +34,9 @@ end
 ---@param vehicleId number
 local function updateVehicleFinance(vehicleFinance, vehicleId)
     if vehicleFinance.balance == 0 then
-        MySQL.query('DELETE FROM vehicle_financing WHERE vehicleId = ?', { vehicleId })
+        MySQL.query.await('DELETE FROM vehicle_financing WHERE vehicleId = ?', { vehicleId })
     else
-        MySQL.update('UPDATE vehicle_financing AS vf INNER JOIN player_vehicles AS pv ON vf.vehicleId = pv.id SET vf.balance = ?, vf.paymentamount = ?, vf.paymentsleft = ?, vf.financetime = ? WHERE pv.id = ?', {
+        MySQL.update.await('UPDATE vehicle_financing AS vf INNER JOIN player_vehicles AS pv ON vf.vehicleId = pv.id SET vf.balance = ?, vf.paymentamount = ?, vf.paymentsleft = ?, vf.financetime = ? WHERE pv.id = ?', {
             vehicleFinance.balance,
             vehicleFinance.payment,
             vehicleFinance.paymentsLeft,
