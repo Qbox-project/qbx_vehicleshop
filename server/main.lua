@@ -439,7 +439,7 @@ lib.addCommand('transfervehicle', {
     local paymentDueAt
     local financeData = isFinanced and financeStorage.fetchFinancedVehicleEntityById(vehicleId) or nil
     if isFinanced then
-        local minutesLeft = financeData and financeData.financetime - GetFinanceSessionTime(source) or 0
+        local minutesLeft = (financeData?.financetime or 0) - GetFinanceSessionTime(source)
         if minutesLeft <= 0 then
             return exports.qbx_core:Notify(source, locale('error.payment_overdue'), 'error')
         end

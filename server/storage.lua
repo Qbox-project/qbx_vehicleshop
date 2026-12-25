@@ -49,7 +49,7 @@ end
 ---@param id integer
 ---@return VehicleFinancingEntity
 local function fetchFinancedVehicleEntityById(id)
-    return MySQL.single.await('SELECT * FROM vehicle_financing WHERE vehicleId = ? AND balance > 0 AND financetime > 1 LIMIT 1', { id })
+    return MySQL.single.await('SELECT * FROM vehicle_financing WHERE vehicleId = ? AND balance > 0 LIMIT 1', { id })
 end
 
 ---@param vehicleId integer
