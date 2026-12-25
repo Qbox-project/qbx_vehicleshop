@@ -22,6 +22,7 @@
         "financed": "Acest vehicul este finanțat",
         "buyerdeclined": "Jucătorul a refuzat tranzacția",
         "selftransfer": "Nu poți transfera către tine însuți",
+        "sale_changed": "Vânzarea a fost anulată deoarece ceva s-a schimbat după ofertă",
         "sale_timeout": "Așteaptă un timp înainte de a tranzacționa vehiculul",
         "notallowed": "Nu ai voie să achiziționezi acest model de vehicul",
         "no_clear_spawn": "No spawn area found for vehicle."

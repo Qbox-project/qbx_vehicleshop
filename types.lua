@@ -40,6 +40,18 @@
 ---@field id integer
 ---@field plate string
 
+---@class VehicleTransfer
+---@field sellerSource integer
+---@field sellerCitizenId string
+---@field buyerSource integer
+---@field buyerCitizenId string
+---@field amount integer
+---@field row PlayerVehicle
+---@field finance VehicleFinancingEntity?
+---@field vehicle integer entity
+---@field model integer
+---@field plate string plate of the entity
+
 ---@class DealershipZone -- Zone definition for dealership
 ---@field shape vector3[] -- poly zone points. All Z values should be the same
 ---@field size vector3 -- Size of the showroom zones

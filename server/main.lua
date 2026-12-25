@@ -264,6 +264,80 @@ RegisterNetEvent('qbx_vehicleshop:server:sellShowroomVehicle', function(vehicle,
     })
 end)
 
+---The buyer can take minutes to answer, so everything the offer was based on is checked again.
+---@param transfer VehicleTransfer
+---@return boolean
+local function isTransferValid(transfer)
+    local finance = sharedConfig.finance.enable and financeStorage.fetchFinancedVehicleEntityById(transfer.row.id) or nil
+    local offered = transfer.finance
+    if finance?.balance ~= offered?.balance or finance?.paymentamount ~= offered?.paymentamount or finance?.paymentsleft ~= offered?.paymentsleft then return false end
+
+    local seller = exports.qbx_core:GetPlayer(transfer.sellerSource)
+    local buyer = exports.qbx_core:GetPlayer(transfer.buyerSource)
+    if seller?.PlayerData.citizenid ~= transfer.sellerCitizenId or buyer?.PlayerData.citizenid ~= transfer.buyerCitizenId then return false end
+
+    local vehicle = transfer.vehicle
+    if not DoesEntityExist(vehicle) or GetEntityModel(vehicle) ~= transfer.model or GetVehicleNumberPlateText(vehicle) ~= transfer.plate then return false end
+
+    return #(GetEntityCoords(GetPlayerPed(transfer.sellerSource)) - GetEntityCoords(GetPlayerPed(transfer.buyerSource))) <= 5.0
+end
+
+---Changes the owner unless the vehicle changed since the offer or a changeVehicleOwner hook refuses it.
+---@param vehicleId integer
+---@param state integer
+---@param seller string
+---@param buyer string
+---@return boolean success
+local function changeOwner(vehicleId, state, seller, buyer)
+    local hasTransfer = pcall(function() return exports.qbx_vehicles.TransferPlayerVehicle end)
+    if hasTransfer then
+        local success, isTransferred = pcall(function()
+            return exports.qbx_vehicles:TransferPlayerVehicle(vehicleId, seller, buyer, state)
+        end)
+        return success and isTransferred
+    end
+
+    if not financeStorage.transferVehicle(vehicleId, state, seller, buyer) then return false end
+
+    -- Older versions of qbx_vehicles run the hooks only together with a change that does not check the old owner
+    local success, isAllowed = pcall(function()
+        return exports.qbx_vehicles:SetPlayerVehicleOwner(vehicleId, buyer)
+    end)
+    return not (success and isAllowed == false and financeStorage.transferVehicle(vehicleId, state, buyer, seller))
+end
+
+---Moves the vehicle and the money. If one of them cannot be moved, both stay where they were.
+---@param transfer VehicleTransfer
+---@return string? errorKey set if the vehicle was not transferred
+local function completeTransfer(transfer)
+    if not isTransferValid(transfer) then return 'error.sale_changed' end
+
+    local vehicleId, state, amount = transfer.row.id, transfer.row.state, transfer.amount
+    local seller, buyer = transfer.sellerCitizenId, transfer.buyerCitizenId
+
+    local currencyType
+    if amount > 0 then
+        local success
+        success, currencyType = RemoveMoney(transfer.buyerSource, amount, 'vehicle-bought-from-player')
+        if not success then return 'error.buyertoopoor' end
+    end
+
+    local function refund()
+        if amount > 0 then PayCharacter(buyer, currencyType, amount, 'vehicle-sale-refund') end
+        return 'error.sale_changed'
+    end
+
+    if not changeOwner(vehicleId, state, seller, buyer) then return refund() end
+
+    if amount == 0 then return end
+
+    if exports.qbx_core:GetPlayer(transfer.buyerSource) then
+        exports.qbx_core:Save(transfer.buyerSource)
+    end
+
+    if not PayCharacter(seller, currencyType, amount, 'vehicle-sold-to-player') and financeStorage.transferVehicle(vehicleId, state, buyer, seller) then return refund() end
+end
+
 -- Transfer vehicle to player in passenger seat
 lib.addCommand('transfervehicle', {
     help = locale('general.command_transfervehicle'),
@@ -336,6 +410,7 @@ lib.addCommand('transfervehicle', {
     end
 
     local targetcid = target.PlayerData.citizenid
+    local model, plate = GetEntityModel(vehicle), GetVehicleNumberPlateText(vehicle)
 
     saleTimeout[source] = true
 
@@ -343,8 +418,9 @@ lib.addCommand('transfervehicle', {
         saleTimeout[source] = false
     end)
 
+    local financeData
     if isFinanced then
-        local financeData = financeStorage.fetchFinancedVehicleEntityById(vehicleId)
+        financeData = financeStorage.fetchFinancedVehicleEntityById(vehicleId)
         local confirmFinance = lib.callback.await('qbx_vehicleshop:client:confirmFinance', buyerId, financeData)
         if not confirmFinance then
             return exports.qbx_core:Notify(source, locale('error.buyerdeclined'), 'error')
@@ -357,21 +433,25 @@ lib.addCommand('transfervehicle', {
             return
         end
 
-        if sellAmount > 0 then
-            local currencyType = FindChargeableCurrencyType(sellAmount, target.PlayerData.money.cash, target.PlayerData.money.bank)
-
-            if not currencyType then
-                return exports.qbx_core:Notify(source, locale('error.buyertoopoor'), 'error')
+        local errorKey = completeTransfer({
+            sellerSource = source,
+            sellerCitizenId = row.citizenid,
+            buyerSource = buyerId,
+            buyerCitizenId = targetcid,
+            amount = sellAmount,
+            row = row,
+            finance = financeData,
+            vehicle = vehicle,
+            model = model,
+            plate = plate,
+        })
+        if errorKey then
+            exports.qbx_core:Notify(source, locale(errorKey), 'error')
+            if errorKey == 'error.sale_changed' then
+                exports.qbx_core:Notify(buyerId, locale(errorKey), 'error')
             end
-
-            if not config.removePlayerFunds(target, currencyType, sellAmount, 'vehicle-bought-from-player') then
-                return exports.qbx_core:Notify(source, locale('error.buyertoopoor'), 'error')
-            end
-            config.addPlayerFunds(player, currencyType, sellAmount, 'vehicle-sold-to-player')
+            return
         end
-
-        exports.qbx_vehicles:SetPlayerVehicleOwner(row.id, targetcid)
-        config.giveKeys(buyerId, row.plate, vehicle)
 
         local sellerMessage = sellAmount > 0 and locale('success.soldfor') .. lib.math.groupdigits(sellAmount) or locale('success.gifted')
         local buyerMessage = sellAmount > 0 and locale('success.boughtfor') .. lib.math.groupdigits(sellAmount) or locale('success.received_gift')
@@ -381,5 +461,9 @@ lib.addCommand('transfervehicle', {
         if isFinanced then
             SetHasFinanced(buyerId, true)
         end
-    end, GetEntityModel(vehicle), sellAmount)
+
+        if DoesEntityExist(vehicle) then
+            config.giveKeys(buyerId, row.props.plate, vehicle)
+        end
+    end, model, sellAmount)
 end)

@@ -22,6 +22,7 @@
         "financed": "Dieses Fahrzeug ist finanziert",
         "buyerdeclined": "Der Spieler hat die Transaktion abgelehnt",
         "selftransfer": "Du kannst das Fahrzeug nicht an dich selbst übertragen",
+        "sale_changed": "Der Verkauf wurde abgebrochen, weil sich seit dem Angebot etwas geändert hat",
         "sale_timeout": "Warte eine Weile, bevor du dein Fahrzeug handelst",
         "notallowed": "Du darfst dieses Fahrzeugmodell nicht kaufen"
     },
