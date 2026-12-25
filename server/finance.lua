@@ -5,6 +5,7 @@ if not sharedConfig.finance.enable then return end
 
 local financeStorage = require 'server.storage'
 local financeTimer = {}
+local busyPlayers = {}
 
 function SetHasFinanced(src, bool)
     if not financeTimer[src] then return end
@@ -23,6 +24,19 @@ local function isAuthorizedSalesperson(source, shop)
     if not shop or shop.type ~= 'managed' or not shop.job then return false end
     local player = exports.qbx_core:GetPlayer(source)
     return player and player.PlayerData.job.name == shop.job
+end
+
+---Payments and checks of a player run one after another, so nobody pays for a vehicle that is being repossessed.
+---@param src number
+---@param fn function
+---@param ... any
+local function runExclusive(src, fn, ...)
+    while busyPlayers[src] do Wait(0) end
+
+    busyPlayers[src] = true
+    local success, err = pcall(fn, src, ...)
+    busyPlayers[src] = nil
+    if not success then lib.print.error(err) end
 end
 
 local function getOwnedFinance(source, vehicleId)
@@ -131,7 +145,7 @@ end)
 
 lib.cron.new(config.finance.cronSchedule, function()
     for src in pairs(financeTimer) do
-        checkFinancedVehicles(src)
+        runExclusive(src, checkFinancedVehicles)
     end
 end)
 
@@ -161,10 +175,10 @@ local function calculateNewFinance(paymentAmount, vehData)
 end
 
 
+---@param src number
 ---@param paymentAmount number
 ---@param vehId number
-RegisterNetEvent('qbx_vehicleshop:server:financePayment', function(paymentAmount, vehId)
-    local src = source
+local function payInstalment(src, paymentAmount, vehId)
     local vehData = getOwnedFinance(src, vehId)
     paymentAmount = tonumber(paymentAmount)
     if not vehData or not paymentAmount or math.type(paymentAmount) ~= 'integer' or paymentAmount <= 0 then return end
@@ -193,12 +207,15 @@ RegisterNetEvent('qbx_vehicleshop:server:financePayment', function(paymentAmount
         paymentsLeft = newPaymentsLeft,
         timer = timer
     }, vehId)
+end
+
+RegisterNetEvent('qbx_vehicleshop:server:financePayment', function(paymentAmount, vehId)
+    runExclusive(source, payInstalment, paymentAmount, vehId)
 end)
 
-
+---@param src number
 ---@param vehId number
-RegisterNetEvent('qbx_vehicleshop:server:financePaymentFull', function(vehId)
-    local src = source
+local function payOff(src, vehId)
     local vehData = getOwnedFinance(src, vehId)
     if not vehData then return end
 
@@ -210,6 +227,10 @@ RegisterNetEvent('qbx_vehicleshop:server:financePaymentFull', function(vehId)
         paymentsLeft = 0,
         timer = 0,
     }, vehId)
+end
+
+RegisterNetEvent('qbx_vehicleshop:server:financePaymentFull', function(vehId)
+    runExclusive(source, payOff, vehId)
 end)
 
 ---@param downPayment number
