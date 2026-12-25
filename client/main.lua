@@ -594,7 +594,7 @@ local function confirmTrade(confirmationText)
         end,
     })
 
-    while not accepted do
+    while accepted == nil do
         Wait(100)
     end
 

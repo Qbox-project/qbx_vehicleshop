@@ -422,7 +422,7 @@ lib.addCommand('transfervehicle', {
     if isFinanced then
         financeData = financeStorage.fetchFinancedVehicleEntityById(vehicleId)
         local confirmFinance = lib.callback.await('qbx_vehicleshop:client:confirmFinance', buyerId, financeData)
-        if not confirmFinance then
+        if confirmFinance ~= 'confirm' then
             return exports.qbx_core:Notify(source, locale('error.buyerdeclined'), 'error')
         end
     end
