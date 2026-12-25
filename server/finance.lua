@@ -11,6 +11,14 @@ function SetHasFinanced(src, bool)
     financeTimer[src].hasFinanced = bool
 end
 
+---Stored finance times do not count the minutes a player has been online since they joined.
+---@param src number
+---@return integer minutes
+function GetFinanceSessionTime(src)
+    local timerData = financeTimer[src]
+    return timerData and math.floor((os.time() - timerData.time) / 60) or 0
+end
+
 local function isAuthorizedSalesperson(source, shop)
     if not shop or shop.type ~= 'managed' or not shop.job then return false end
     local player = exports.qbx_core:GetPlayer(source)

@@ -421,8 +421,12 @@ lib.addCommand('transfervehicle', {
     end
 
     local financeData = isFinanced and financeStorage.fetchFinancedVehicleEntityById(vehicleId) or nil
-    if isFinanced and not financeData then
-        return exports.qbx_core:Notify(source, locale('error.payment_overdue'), 'error')
+    if isFinanced then
+        local minutesLeft = financeData and financeData.financetime - GetFinanceSessionTime(source) or 0
+        if minutesLeft <= 0 then
+            return exports.qbx_core:Notify(source, locale('error.payment_overdue'), 'error')
+        end
+        financeData.timer = minutesLeft
     end
 
     local targetcid = target.PlayerData.citizenid
