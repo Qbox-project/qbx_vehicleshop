@@ -22,6 +22,7 @@
         "financed": "Acest vehicul este finanțat",
         "payment_overdue": "O plată pentru acest vehicul este restantă, așa că nu îl poți vinde sau dărui",
         "buyerdeclined": "Jucătorul a refuzat tranzacția",
+        "buyer_no_answer": "Jucătorul nu a răspuns la oferta ta",
         "selftransfer": "Nu poți transfera către tine însuți",
         "sale_changed": "Vânzarea a fost anulată deoarece ceva s-a schimbat după ofertă",
         "delivery_failed": "Vehiculul nu a putut fi livrat",

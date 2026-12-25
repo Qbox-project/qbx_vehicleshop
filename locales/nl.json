@@ -22,6 +22,7 @@
         "financed": "Dit voertuig is gefinancierd",
         "payment_overdue": "Een betaling voor dit voertuig is te laat, dus je kunt het niet verkopen of weggeven",
         "buyerdeclined": "The player declined the transaction",
+        "buyer_no_answer": "De speler heeft niet op je aanbod gereageerd",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "De verkoop is geannuleerd omdat er na het aanbod iets is veranderd",
         "delivery_failed": "Het voertuig kon niet worden geleverd",
