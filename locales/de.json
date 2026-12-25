@@ -29,7 +29,8 @@
         "delivery_refunded": "Das Fahrzeug konnte nicht geliefert werden, du hast dein Geld zurückbekommen",
         "delivery_depot": "Das Fahrzeug konnte nicht geliefert werden, gehört aber dir. Du kannst es im Depot abholen",
         "sale_timeout": "Warte eine Weile, bevor du dein Fahrzeug handelst",
-        "notallowed": "Du darfst dieses Fahrzeugmodell nicht kaufen"
+        "notallowed": "Du darfst dieses Fahrzeugmodell nicht kaufen",
+        "no_clear_spawn": "Kein freier Platz für das Fahrzeug gefunden."
     },
     "success": {
         "purchased": "Herzlichen Glückwunsch zu deinem Kauf!",
