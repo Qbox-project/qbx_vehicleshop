@@ -81,6 +81,7 @@ local function updatePlayerFinanceTime(src)
     local playerData = financeTimer[src]
     if not playerData then return end
 
+    financeTimer[src] = nil
     local vehicles = financeStorage.fetchFinancedVehicleEntitiesByCitizenId(playerData.citizenid)
 
     local playTime = math.floor((os.time() - playerData.time) / 60)
@@ -92,8 +93,6 @@ local function updatePlayerFinanceTime(src)
             financeStorage.updateVehicleEntityFinanceTime(newTime, v.vehicleId)
         end
     end
-
-    financeTimer[src] = nil
 end
 
 ---@param src number
