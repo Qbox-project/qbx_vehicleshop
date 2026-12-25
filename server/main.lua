@@ -279,6 +279,8 @@ end)
 ---@param transfer VehicleTransfer
 ---@return boolean
 local function isTransferValid(transfer)
+    if transfer.paymentDueAt and transfer.paymentDueAt <= os.time() then return false end
+
     local finance = sharedConfig.finance.enable and financeStorage.fetchFinancedVehicleEntityById(transfer.row.id) or nil
     local offered = transfer.finance
     if finance?.balance ~= offered?.balance or finance?.paymentamount ~= offered?.paymentamount or finance?.paymentsleft ~= offered?.paymentsleft then return false end
@@ -465,6 +467,7 @@ lib.addCommand('transfervehicle', {
         amount = sellAmount,
         row = row,
         finance = financeData,
+        paymentDueAt = paymentDueAt,
         vehicle = vehicle,
         model = model,
         plate = plate,

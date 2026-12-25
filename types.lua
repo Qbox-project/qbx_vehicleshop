@@ -48,6 +48,7 @@
 ---@field amount integer
 ---@field row PlayerVehicle
 ---@field finance VehicleFinancingEntity?
+---@field paymentDueAt integer? unix time
 ---@field vehicle integer entity
 ---@field model integer
 ---@field plate string plate of the entity
