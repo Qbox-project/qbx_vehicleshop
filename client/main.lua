@@ -576,13 +576,16 @@ RegisterNetEvent('qbx_vehicleshop:client:swapVehicle', function(data)
     end
 end)
 
+local tradeRequests = 0
+
 local function confirmTrade(confirmationText)
     local accepted
+    tradeRequests += 1
 
     exports.npwd:createSystemNotification({
-        uniqId = "vehicleShop:confirmTrade",
+        uniqId = ('vehicleShop:confirmTrade:%s'):format(tradeRequests),
         content = confirmationText,
-        secondary = "Confirm Trade",
+        secondaryTitle = 'Confirm Trade',
         keepOpen = true,
         duration = 10000,
         controls = true,
