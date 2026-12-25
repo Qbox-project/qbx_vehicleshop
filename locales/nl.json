@@ -21,16 +21,16 @@
         "nofinanced": "Je hebt geen gefinancierde voertuigen",
         "financed": "Dit voertuig is gefinancierd",
         "payment_overdue": "Een betaling voor dit voertuig is te laat, dus je kunt het niet verkopen of weggeven",
-        "buyerdeclined": "The player declined the transaction",
+        "buyerdeclined": "De speler heeft de transactie geweigerd",
         "buyer_no_answer": "De speler heeft niet op je aanbod gereageerd",
-        "selftransfer": "You can't transfer to yourself",
+        "selftransfer": "Je kunt een voertuig niet aan jezelf overdragen",
         "sale_changed": "De verkoop is geannuleerd omdat er na het aanbod iets is veranderd",
         "delivery_failed": "Het voertuig kon niet worden geleverd",
         "delivery_refunded": "Het voertuig kon niet worden geleverd, dus je hebt je geld teruggekregen",
         "delivery_depot": "Het voertuig kon niet worden geleverd, maar het is van jou. Je kunt het ophalen bij het depot",
-        "sale_timeout": "Wait a while before trading your vehicle",
-        "notallowed": "You are not allowed to purchase this vehicle model",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "sale_timeout": "Wacht even voordat je je voertuig weer verhandelt",
+        "notallowed": "Je mag dit voertuigmodel niet kopen",
+        "no_clear_spawn": "Geen vrije plek gevonden om het voertuig te spawnen."
     },
     "success": {
         "purchased": "Gefeliciteerd met je nieuwe voertuig!",
@@ -46,7 +46,7 @@
         "financed_header": "Gefinancierde voertuigen",
         "finance_txt": "Blader door uw eigen voertuigen",
         "returnTestDrive_header": "Stop testrit",
-        "categories_header": "Categories",
+        "categories_header": "Categorieën",
         "goback_header": "Ga terug",
         "veh_price": "Prijs: $",
         "veh_platetxt": "Kenteken: ",
@@ -61,7 +61,7 @@
         "submit_text": "Dien in",
         "test_header": "Testrit",
         "finance_header": "Financier voertuig",
-        "owned_vehicles_header": "Owned Vehicles",
+        "owned_vehicles_header": "Eigen voertuigen",
         "swap_header": "Vervang voertuig",
         "swap_txt": "Vervang voertuig met geselecteerd voertuig",
         "financesubmit_downpayment": "Aanbetaling - Min ",
@@ -74,7 +74,7 @@
         "managed_sell_header": "Verkoop voertuig",
         "managed_sell_txt": "Verkoop voertuig aan speler",
         "managed_finance_txt": "Financier voertuig aan speler",
-        "submit_ID": "Server ID (#)",
+        "submit_ID": "Server-ID (#)",
         "keypress_showFinanceMenu": "[E] Menu Financiën openen",
         "keypress_vehicleViewMenu": "[E] Bekijk voertuig",
         "target_showFinanceMenu": "Menu Financiën openen"
@@ -88,8 +88,8 @@
         "command_transfervehicle": "Verkoop/Geef je voertuig weg",
         "command_transfervehicle_help": "ID van koper",
         "command_transfervehicle_amount": "Verkoop bedrag (optioneel)",
-        "transfervehicle_confirm": "Confirm trade of %s %s for $ %s",
-        "financed_vehicle_header": "Warning: This vehicle is financed!",
-        "financed_vehicle_warning": "Balance: %s, Remaining Payments: %s, Next Payment Due: %s minutes"
+        "transfervehicle_confirm": "Bevestig de verkoop van %s %s voor $ %s",
+        "financed_vehicle_header": "Let op: dit voertuig is gefinancierd!",
+        "financed_vehicle_warning": "Openstaand bedrag: %s, resterende betalingen: %s, volgende betaling over: %s minuten"
     }
 }

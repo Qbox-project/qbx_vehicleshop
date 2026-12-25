@@ -10,7 +10,7 @@
         "overpaid": "Preplatil jsi",
         "alreadypaid": "Vozidlo je uz zaplaceno",
         "notworth": "Vozidlo nema takovou cenu",
-        "downtoosmall": "Down payment too small",
+        "downtoosmall": "Záloha je příliš nízká",
         "exceededmax": "Prekrocil jsi maximalni castku",
         "repossessed": "Tvoje registracni znacka %s byla odebrana",
         "buyerinfo": "Nemohl jsem zjistit info kupujiciho",
@@ -19,18 +19,18 @@
         "notown": "Nevlastnis toto vozidlo",
         "buyertoopoor": "Kupujuci nema dostatek financi",
         "nofinanced": "Nemas zadne vozidlo na splatky",
-        "financed": "This vehicle is financed",
+        "financed": "Toto vozidlo je na splátky",
         "payment_overdue": "Splátka za toto vozidlo je po splatnosti, proto ho nemůžeš prodat ani darovat",
-        "buyerdeclined": "The player declined the transaction",
+        "buyerdeclined": "Hráč obchod odmítl",
         "buyer_no_answer": "Hráč na tvou nabídku neodpověděl",
-        "selftransfer": "You can't transfer to yourself",
+        "selftransfer": "Nemůžeš převést vozidlo sám na sebe",
         "sale_changed": "Prodej byl zrušen, protože se od nabídky něco změnilo",
         "delivery_failed": "Vozidlo se nepodařilo doručit",
         "delivery_refunded": "Vozidlo se nepodařilo doručit a peníze ti byly vráceny",
         "delivery_depot": "Vozidlo se nepodařilo doručit, ale patří ti. Můžeš si ho vyzvednout v depu",
-        "sale_timeout": "Wait a while before trading your vehicle",
-        "notallowed": "You are not allowed to purchase this vehicle model",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "sale_timeout": "Chvíli počkej, než budeš prodávat své vozidlo",
+        "notallowed": "Tento model vozidla si nemůžeš koupit",
+        "no_clear_spawn": "Pro vozidlo nebylo nalezeno volné místo."
     },
     "success": {
         "purchased": "Gratulujeme k vyberu! At slouzi!",
@@ -46,7 +46,7 @@
         "financed_header": "Vozidla na splatky",
         "finance_txt": "Podivej se na vlastni vozidla na splatky",
         "returnTestDrive_header": "Ukoncit testovaci jizdu",
-        "categories_header": "Categories",
+        "categories_header": "Kategorie",
         "goback_header": "Jit zpet",
         "veh_price": "Cena: CZK",
         "veh_platetxt": "RZ: ",
@@ -61,7 +61,7 @@
         "submit_text": "Potvrdit",
         "test_header": "Testovaci jizda",
         "finance_header": "Financovani vozidla",
-        "owned_vehicles_header": "Owned Vehicles",
+        "owned_vehicles_header": "Vlastněná vozidla",
         "swap_header": "Vymenit vozidlo",
         "swap_txt": "Podivej se na jine vozidla",
         "financesubmit_downpayment": "Castka zalohy - Min ",
@@ -74,7 +74,7 @@
         "managed_sell_header": "Prodej vozidlo",
         "managed_sell_txt": "Prodej vozidlo hraci",
         "managed_finance_txt": "Financovani vozidla",
-        "submit_ID": "Server ID (#)",
+        "submit_ID": "ID hráče na serveru (#)",
         "keypress_showFinanceMenu": "[E] Otvoriť ponuku Financie",
         "keypress_vehicleViewMenu": "[E] Zobraziť vozidlo",
         "target_showFinanceMenu": "Otvoriť ponuku Financie"
@@ -88,8 +88,8 @@
         "command_transfervehicle": "Daruj nebo prodej vozidlo",
         "command_transfervehicle_help": "ID kupujiciho",
         "command_transfervehicle_amount": "Prodejni castka (Na tobe)",
-        "transfervehicle_confirm": "Confirm trade of %s %s for $ %s",
-        "financed_vehicle_header": "Warning: This vehicle is financed!",
-        "financed_vehicle_warning": "Balance: %s, Remaining Payments: %s, Next Payment Due: %s minutes"
+        "transfervehicle_confirm": "Potvrdit obchod: %s %s za %s CZK",
+        "financed_vehicle_header": "Pozor: Toto vozidlo je na splátky!",
+        "financed_vehicle_warning": "Zbývá doplatit: %s, Počet zbývajících splátek: %s, Další splátka za: %s min"
     }
 }

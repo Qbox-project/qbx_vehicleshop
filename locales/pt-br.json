@@ -30,7 +30,7 @@
         "delivery_depot": "Não foi possível entregar o veículo, mas ele é seu. Você pode retirá-lo no pátio",
         "sale_timeout": "Espere um pouco antes de negociar seu veículo",
         "notallowed": "Você não tem permissão para comprar este modelo de veículo",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "no_clear_spawn": "Nenhum local livre encontrado para o veículo."
     },
     "success": {
         "purchased": "Parabéns pela compra!",
