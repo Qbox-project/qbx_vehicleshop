@@ -22,6 +22,7 @@
         "financed": "Dit voertuig is gefinancierd",
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
+        "sale_changed": "De verkoop is geannuleerd omdat er na het aanbod iets is veranderd",
         "sale_timeout": "Wait a while before trading your vehicle",
         "notallowed": "You are not allowed to purchase this vehicle model",
         "no_clear_spawn": "No spawn area found for vehicle."

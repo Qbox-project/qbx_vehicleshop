@@ -22,6 +22,7 @@
     "financed": "Bu araç finanse edilmiş",
     "buyerdeclined": "Oyuncu işlemi reddetti",
     "selftransfer": "Kendine transfer yapamazsın",
+    "sale_changed": "Tekliften sonra bir şeyler değiştiği için satış iptal edildi",
     "sale_timeout": "Aracını takas etmeden önce bir süre bekle",
     "notallowed": "Bu araç modelini satın alma iznin yok",
     "no_clear_spawn": "Araç için uygun spawn alanı bulunamadı"

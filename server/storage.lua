@@ -64,6 +64,33 @@ local function fetchFinancedVehicleEntitiesByCitizenId(citizenId)
     return MySQL.query.await('SELECT vf.* FROM vehicle_financing AS vf INNER JOIN player_vehicles AS pv ON pv.citizenid = ? WHERE vf.vehicleId = pv.id AND vf.balance > 0', { citizenId })
 end
 
+---Changes the owner only if the vehicle still belongs to `oldOwner` and was not stored, listed or impounded in the meantime.
+---@param vehicleId integer
+---@param state integer
+---@param oldOwner string
+---@param newOwner string
+---@return boolean success
+local function transferVehicle(vehicleId, state, oldOwner, newOwner)
+    local success, affectedRows = pcall(MySQL.update.await, 'UPDATE player_vehicles SET citizenid = ?, license = (SELECT license FROM players WHERE citizenid = ?) WHERE id = ? AND citizenid = ? AND state <=> ?', {
+        newOwner,
+        newOwner,
+        vehicleId,
+        oldOwner,
+        state
+    })
+    return success and affectedRows == 1
+end
+
+---@param citizenId string
+---@param currencyType 'cash'|'bank'
+---@param amount number
+---@return boolean success
+local function addOfflineMoney(citizenId, currencyType, amount)
+    local query = "UPDATE players SET money = JSON_SET(money, '$.%s', JSON_VALUE(money, '$.%s') + ?) WHERE citizenid = ?"
+    local success, affectedRows = pcall(MySQL.update.await, query:format(currencyType, currencyType), { amount, citizenId })
+    return success and affectedRows == 1
+end
+
 return {
     insertVehicleEntityWithFinance = insertVehicleEntityWithFinance,
     updateVehicleEntityFinanceTime = updateVehicleEntityFinanceTime,
@@ -72,4 +99,6 @@ return {
     fetchIsFinanced = fetchIsFinanced,
     hasFinancedVehicles = hasFinancedVehicles,
     fetchFinancedVehicleEntitiesByCitizenId = fetchFinancedVehicleEntitiesByCitizenId,
+    transferVehicle = transferVehicle,
+    addOfflineMoney = addOfflineMoney,
 }

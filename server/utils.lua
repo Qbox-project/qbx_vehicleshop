@@ -1,5 +1,6 @@
 local config = require 'config.server'
 local allowedVehicles = require 'server.vehicles'
+local financeStorage = require 'server.storage'
 
 ---@param vehicle string Vehicle model name to check if allowed for purchase/testdrive/etc.
 ---@param shop string? Shop name to check if vehicle is allowed in that shop
@@ -67,6 +68,7 @@ end
 ---@param amount number
 ---@param reason string?
 ---@return boolean success if money was removed
+---@return 'cash'|'bank'? currencyType
 function RemoveMoney(src, amount, reason)
     local player = exports.qbx_core:GetPlayer(src)
     local cash = player.PlayerData.money.cash
@@ -78,7 +80,27 @@ function RemoveMoney(src, amount, reason)
         return false
     end
 
-    return config.removePlayerFunds(player, currencyType, amount, reason)
+    return config.removePlayerFunds(player, currencyType, amount, reason), currencyType
+end
+
+---Pays a character, even if they left the server in the meantime.
+---@param citizenid string
+---@param currencyType 'cash'|'bank'
+---@param amount number
+---@param reason string?
+---@return boolean success
+function PayCharacter(citizenid, currencyType, amount, reason)
+    local player = exports.qbx_core:GetPlayerByCitizenId(citizenid)
+    if not player then
+        -- Core may still be saving the balance from before this payment
+        Wait(1000)
+        player = exports.qbx_core:GetPlayerByCitizenId(citizenid)
+        if not player then return financeStorage.addOfflineMoney(citizenid, currencyType, amount) end
+    end
+
+    if config.addPlayerFunds(player, currencyType, amount, reason) == false then return false end
+    exports.qbx_core:Save(player.PlayerData.source)
+    return true
 end
 
 ---@param spawns vector4[]
