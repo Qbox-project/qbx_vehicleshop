@@ -69,7 +69,9 @@ RegisterNetEvent('qbx_vehicleshop:server:testDrive', function(vehicle)
         coords = coords,
         plate = plate
     })
-    if not netId then return end
+    if not netId then
+        return exports.qbx_core:Notify(src, locale('error.delivery_failed'), 'error')
+    end
 
     local session = {
         netId = netId,
@@ -181,20 +183,16 @@ RegisterNetEvent('qbx_vehicleshop:server:buyShowroomVehicle', function(vehicle)
     local player = exports.qbx_core:GetPlayer(src)
     if not player then return end
     local vehiclePrice = COREVEHICLES[vehicle].price
-    if not RemoveMoney(src, vehiclePrice, 'vehicle-bought-in-showroom') then
+    local success, currencyType = RemoveMoney(src, vehiclePrice, 'vehicle-bought-in-showroom')
+    if not success then
         return exports.qbx_core:Notify(src, locale('error.notenoughmoney'), 'error')
     end
 
-    local vehicleId = exports.qbx_vehicles:CreatePlayerVehicle({
+    DeliverVehicle(player, {
         model = vehicle,
-        citizenid = player.PlayerData.citizenid,
-    })
-
-    exports.qbx_core:Notify(src, locale('success.purchased'), 'success')
-
-    SpawnVehicle(src, {
         coords = coords,
-        vehicleId = vehicleId
+        amount = vehiclePrice,
+        currencyType = currencyType,
     })
 end)
 
@@ -202,21 +200,35 @@ end)
 ---@param target table
 ---@param price number
 ---@param downPayment number
+---@param vehicle string
+---@param coords vector4
+---@param finance VehicleFinanceServer?
 ---@return boolean success
-function SellShowroomVehicleTransact(src, target, price, downPayment)
+function SellShowroomVehicleTransact(src, target, price, downPayment, vehicle, coords, finance)
     local player = exports.qbx_core:GetPlayer(src)
 
-    if not RemoveMoney(target.PlayerData.source, downPayment, 'vehicle-bought-in-showroom') then
+    local success, currencyType = RemoveMoney(target.PlayerData.source, downPayment, 'vehicle-bought-in-showroom')
+    if not success then
         exports.qbx_core:Notify(src, locale('error.notenoughmoney'), 'error')
         return false
     end
 
+    if not DeliverVehicle(target, {
+        model = vehicle,
+        coords = coords,
+        amount = downPayment,
+        currencyType = currencyType,
+        finance = finance,
+    }) then
+        exports.qbx_core:Notify(src, locale('error.delivery_failed'), 'error')
+        return false
+    end
+
     local commission = lib.math.round(price * config.commissionRate)
-    config.addPlayerFunds(player, 'bank', commission, 'vehicle-commission')
+    PayCharacter(player.PlayerData.citizenid, 'bank', commission, 'vehicle-commission')
     exports.qbx_core:Notify(src, locale('success.earned_commission', lib.math.groupdigits(commission)), 'success')
 
     config.addSocietyFunds(player.PlayerData.job.name, price)
-    exports.qbx_core:Notify(target.PlayerData.source, locale('success.purchased'), 'success')
 
     return true
 end
@@ -249,19 +261,8 @@ RegisterNetEvent('qbx_vehicleshop:server:sellShowroomVehicle', function(vehicle,
     end
 
     local vehiclePrice = COREVEHICLES[vehicle].price
-    local cid = target.PlayerData.citizenid
 
-    if not SellShowroomVehicleTransact(src, target, vehiclePrice, vehiclePrice) then return end
-
-    local vehicleId = exports.qbx_vehicles:CreatePlayerVehicle({
-        model = vehicle,
-        citizenid = cid,
-    })
-
-    SpawnVehicle(playerId, {
-        coords = coords,
-        vehicleId = vehicleId
-    })
+    SellShowroomVehicleTransact(src, target, vehiclePrice, vehiclePrice, vehicle, coords)
 end)
 
 ---The buyer can take minutes to answer, so everything the offer was based on is checked again.

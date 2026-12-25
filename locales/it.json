@@ -23,6 +23,9 @@
     "buyerdeclined": "Il giocatore ha rifiutato la transazione",
     "selftransfer": "Non puoi trasferire a te stesso",
     "sale_changed": "La vendita è stata annullata perché qualcosa è cambiato dopo l'offerta",
+    "delivery_failed": "Non è stato possibile consegnare il veicolo",
+    "delivery_refunded": "Non è stato possibile consegnare il veicolo, quindi sei stato rimborsato",
+    "delivery_depot": "Non è stato possibile consegnare il veicolo, ma è tuo. Puoi ritirarlo al deposito",
     "sale_timeout": "Attendi un po’ prima di vendere il tuo veicolo",
     "notallowed": "Non ti è consentito acquistare questo modello di veicolo",
     "no_clear_spawn": "Nessuna area di spawn trovata per il veicolo."

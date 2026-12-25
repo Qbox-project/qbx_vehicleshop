@@ -14,19 +14,18 @@
 ---@field balance number
 ---@field paymentsLeft integer
 
----@class InsertVehicleEntityRequest
----@field citizenId string
----@field model string
-
 ---@class VehicleFinanceServer
 ---@field balance number
 ---@field payment number
 ---@field paymentsLeft integer
 ---@field timer number
 
----@class InsertVehicleEntityWithFinanceRequest
----@field insertVehicleEntityRequest InsertVehicleEntityRequest
----@field vehicleFinance VehicleFinanceServer
+---@class VehiclePurchase
+---@field model string
+---@field coords vector4
+---@field amount number paid so far
+---@field currencyType 'cash'|'bank'
+---@field finance VehicleFinanceServer?
 
 ---@class VehicleFinancingEntity
 ---@field vehicleId integer

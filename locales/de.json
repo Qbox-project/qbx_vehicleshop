@@ -23,6 +23,9 @@
         "buyerdeclined": "Der Spieler hat die Transaktion abgelehnt",
         "selftransfer": "Du kannst das Fahrzeug nicht an dich selbst übertragen",
         "sale_changed": "Der Verkauf wurde abgebrochen, weil sich seit dem Angebot etwas geändert hat",
+        "delivery_failed": "Das Fahrzeug konnte nicht geliefert werden",
+        "delivery_refunded": "Das Fahrzeug konnte nicht geliefert werden, du hast dein Geld zurückbekommen",
+        "delivery_depot": "Das Fahrzeug konnte nicht geliefert werden, gehört aber dir. Du kannst es im Depot abholen",
         "sale_timeout": "Warte eine Weile, bevor du dein Fahrzeug handelst",
         "notallowed": "Du darfst dieses Fahrzeugmodell nicht kaufen"
     },

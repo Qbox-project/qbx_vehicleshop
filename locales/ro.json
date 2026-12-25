@@ -23,6 +23,9 @@
         "buyerdeclined": "Jucătorul a refuzat tranzacția",
         "selftransfer": "Nu poți transfera către tine însuți",
         "sale_changed": "Vânzarea a fost anulată deoarece ceva s-a schimbat după ofertă",
+        "delivery_failed": "Vehiculul nu a putut fi livrat",
+        "delivery_refunded": "Vehiculul nu a putut fi livrat, așa că ți-ai primit banii înapoi",
+        "delivery_depot": "Vehiculul nu a putut fi livrat, dar îți aparține. Îl poți ridica de la depozit",
         "sale_timeout": "Așteaptă un timp înainte de a tranzacționa vehiculul",
         "notallowed": "Nu ai voie să achiziționezi acest model de vehicul",
         "no_clear_spawn": "No spawn area found for vehicle."

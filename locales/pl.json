@@ -23,6 +23,9 @@
         "buyerdeclined": "Gracz odrzucił transakcję",
         "selftransfer": "Nie możesz przenieść pojazdu na siebie",
         "sale_changed": "Sprzedaż została anulowana, ponieważ po złożeniu oferty coś się zmieniło",
+        "delivery_failed": "Nie udało się dostarczyć pojazdu",
+        "delivery_refunded": "Nie udało się dostarczyć pojazdu, więc pieniądze zostały zwrócone",
+        "delivery_depot": "Nie udało się dostarczyć pojazdu, ale należy do ciebie. Możesz go odebrać na parkingu depozytowym",
         "sale_timeout": "Poczekaj chwilę przed sprzedażą pojazdu",
         "notallowed": "Nie masz uprawnień do zakupu tego modelu pojazdu",
         "no_clear_spawn": "Nie znaleziono miejsca do spawnu pojazdu."

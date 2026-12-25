@@ -125,7 +125,7 @@ function SpawnVehicle(src, data)
 
     local plate = newVehicle.plate or newVehicle.props.plate
 
-    local netId, vehicle = qbx.spawnVehicle({
+    local success, netId, vehicle = pcall(qbx.spawnVehicle, {
         model = newVehicle.modelName,
         spawnSource = coords,
         warp = GetPlayerPed(src),
@@ -133,6 +133,11 @@ function SpawnVehicle(src, data)
             plate = plate
         }
     })
+
+    if not success then
+        lib.print.error(('Could not spawn vehicle %s: %s'):format(newVehicle.modelName, netId))
+        return
+    end
 
     if not netId or netId == 0 or not vehicle or vehicle == 0 then return end
 
@@ -143,4 +148,65 @@ function SpawnVehicle(src, data)
     config.giveKeys(src, plate, vehicle)
 
     return netId
+end
+
+---@param vehicleId integer
+---@return boolean
+local function isVehicleSpawned(vehicleId)
+    local vehicles = GetAllVehicles()
+    for i = 1, #vehicles do
+        if Entity(vehicles[i]).state.vehicleid == vehicleId then return true end
+    end
+
+    return false
+end
+
+---Creates and spawns a vehicle the buyer has already paid for. The buyer gets the money back if it cannot be delivered.
+---@param buyer table Player
+---@param purchase VehiclePurchase
+---@return boolean success if the buyer owns the vehicle
+function DeliverVehicle(buyer, purchase)
+    local src, citizenid = buyer.PlayerData.source, buyer.PlayerData.citizenid
+    local vehicleId
+    local balance = 0
+    local success, result = pcall(function()
+        vehicleId = exports.qbx_vehicles:CreatePlayerVehicle({
+            model = purchase.model,
+            citizenid = citizenid,
+        })
+        if not vehicleId then return end
+
+        if purchase.finance then
+            financeStorage.insertVehicleFinance(vehicleId, purchase.finance)
+            balance = purchase.finance.balance
+        end
+
+        exports.qbx_core:Notify(src, locale('success.purchased'), 'success')
+
+        return SpawnVehicle(src, {
+            coords = purchase.coords,
+            vehicleId = vehicleId
+        })
+    end)
+
+    if success and result then return true end
+
+    if not success then
+        lib.print.error(('Could not deliver vehicle %s to %s: %s'):format(purchase.model, citizenid, result))
+    end
+
+    if vehicleId then
+        -- A spawn can take over a minute, enough to fetch the vehicle from a depot
+        if isVehicleSpawned(vehicleId) then return true end
+
+        if not financeStorage.deleteUndeliveredVehicle(vehicleId, citizenid, balance) then
+            exports.qbx_core:Notify(src, locale('error.delivery_depot'), 'error')
+            return true
+        end
+    end
+
+    PayCharacter(citizenid, purchase.currencyType, purchase.amount, 'vehicle-delivery-refund')
+    exports.qbx_core:Notify(src, locale('error.delivery_refunded'), 'error')
+
+    return false
 end
