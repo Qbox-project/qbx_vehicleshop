@@ -209,6 +209,7 @@ local function payInstalment(src, paymentAmount, vehId)
         paymentsLeft = newPaymentsLeft,
         timer = timer
     }, vehId)
+    if exports.qbx_core:GetPlayer(src) then exports.qbx_core:Save(src) end
 end
 
 RegisterNetEvent('qbx_vehicleshop:server:financePayment', function(paymentAmount, vehId)
@@ -229,6 +230,7 @@ local function payOff(src, vehId)
         paymentsLeft = 0,
         timer = 0,
     }, vehId)
+    if exports.qbx_core:GetPlayer(src) then exports.qbx_core:Save(src) end
 end
 
 RegisterNetEvent('qbx_vehicleshop:server:financePaymentFull', function(vehId)
