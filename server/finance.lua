@@ -140,6 +140,8 @@ end)
 RegisterNetEvent('QBCore:Server:OnPlayerLoaded', function()
     local src = source
     local playerData = exports.qbx_core:GetPlayer(src).PlayerData
+    if financeTimer[src]?.citizenid == playerData.citizenid then return end
+
     addPlayerToFinanceTimer(src, playerData.citizenid)
 end)
 
