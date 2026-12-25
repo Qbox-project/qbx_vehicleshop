@@ -1,21 +1,27 @@
----@param request InsertVehicleEntityWithFinanceRequest
-local function insertVehicleEntityWithFinance(request)
-    local insertVehicleEntityRequest = request.insertVehicleEntityRequest
-    local vehicleFinance = request.vehicleFinance
-    local vehicleId = exports.qbx_vehicles:CreatePlayerVehicle({
-        model = insertVehicleEntityRequest.model,
-        citizenid = insertVehicleEntityRequest.citizenId,
-    })
-
-    MySQL.insert('INSERT INTO vehicle_financing (vehicleId, balance, paymentamount, paymentsleft, financetime) VALUES (?, ?, ?, ?, ?)', {
+---@param vehicleId integer
+---@param vehicleFinance VehicleFinanceServer
+local function insertVehicleFinance(vehicleId, vehicleFinance)
+    MySQL.insert.await('INSERT INTO vehicle_financing (vehicleId, balance, paymentamount, paymentsleft, financetime) VALUES (?, ?, ?, ?, ?)', {
         vehicleId,
         vehicleFinance.balance,
         vehicleFinance.payment,
         vehicleFinance.paymentsLeft,
         vehicleFinance.timer
     })
+end
 
-    return vehicleId
+---Deletes a new vehicle unless its owner has already stored, listed, sold, passed it on or made a finance payment.
+---@param vehicleId integer
+---@param citizenId string
+---@param balance number still owed when the vehicle was created
+---@return boolean success
+local function deleteUndeliveredVehicle(vehicleId, citizenId, balance)
+    local success, affectedRows = pcall(MySQL.update.await, 'DELETE FROM player_vehicles WHERE id = ? AND citizenid = ? AND state = 0 AND COALESCE((SELECT balance FROM vehicle_financing WHERE vehicleId = player_vehicles.id), 0) = ?', {
+        vehicleId,
+        citizenId,
+        balance
+    })
+    return success and affectedRows == 1
 end
 
 ---@param time number
@@ -92,7 +98,8 @@ local function addOfflineMoney(citizenId, currencyType, amount)
 end
 
 return {
-    insertVehicleEntityWithFinance = insertVehicleEntityWithFinance,
+    insertVehicleFinance = insertVehicleFinance,
+    deleteUndeliveredVehicle = deleteUndeliveredVehicle,
     updateVehicleEntityFinanceTime = updateVehicleEntityFinanceTime,
     updateVehicleFinance = updateVehicleFinance,
     fetchFinancedVehicleEntityById = fetchFinancedVehicleEntityById,

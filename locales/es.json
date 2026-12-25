@@ -23,6 +23,9 @@
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "La venta se canceló porque algo cambió después de la oferta",
+        "delivery_failed": "No se pudo entregar el vehículo",
+        "delivery_refunded": "No se pudo entregar el vehículo y se te ha devuelto el dinero",
+        "delivery_depot": "No se pudo entregar el vehículo, pero es tuyo. Puedes recogerlo en el depósito",
         "sale_timeout": "Wait a while before trading your vehicle",
         "notallowed": "You are not allowed to purchase this vehicle model",
         "no_clear_spawn": "No spawn area found for vehicle."

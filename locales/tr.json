@@ -23,6 +23,9 @@
     "buyerdeclined": "Oyuncu işlemi reddetti",
     "selftransfer": "Kendine transfer yapamazsın",
     "sale_changed": "Tekliften sonra bir şeyler değiştiği için satış iptal edildi",
+    "delivery_failed": "Araç teslim edilemedi",
+    "delivery_refunded": "Araç teslim edilemedi, paran iade edildi",
+    "delivery_depot": "Araç teslim edilemedi ama artık senin. Depodan teslim alabilirsin",
     "sale_timeout": "Aracını takas etmeden önce bir süre bekle",
     "notallowed": "Bu araç modelini satın alma iznin yok",
     "no_clear_spawn": "Araç için uygun spawn alanı bulunamadı"

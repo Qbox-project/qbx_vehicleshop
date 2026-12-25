@@ -23,6 +23,9 @@
         "buyerdeclined": "The player declined the transaction",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "Prodej byl zrušen, protože se od nabídky něco změnilo",
+        "delivery_failed": "Vozidlo se nepodařilo doručit",
+        "delivery_refunded": "Vozidlo se nepodařilo doručit a peníze ti byly vráceny",
+        "delivery_depot": "Vozidlo se nepodařilo doručit, ale patří ti. Můžeš si ho vyzvednout v depu",
         "sale_timeout": "Wait a while before trading your vehicle",
         "notallowed": "You are not allowed to purchase this vehicle model",
         "no_clear_spawn": "No spawn area found for vehicle."

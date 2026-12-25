@@ -253,33 +253,19 @@ RegisterNetEvent('qbx_vehicleshop:server:sellfinanceVehicle', function(downPayme
         return exports.qbx_core:Notify(src, locale('error.exceededmax'), 'error')
     end
 
-    local citizenId = target.PlayerData.citizenid
     local targetTimer = financeTimer[target.PlayerData.source]
     if not targetTimer then return end
     local timer = (config.finance.paymentInterval * 60) + math.floor((os.time() - targetTimer.time) / 60)
     local balance, vehPaymentAmount = calculateFinance(vehiclePrice, downPayment, paymentAmount)
 
-    if not SellShowroomVehicleTransact(src, target, vehiclePrice, downPayment) then return end
-
-    local vehicleId = financeStorage.insertVehicleEntityWithFinance({
-        insertVehicleEntityRequest = {
-            citizenId = citizenId,
-            model = vehicle,
-        },
-
-        vehicleFinance = {
-            balance = balance,
-            payment = vehPaymentAmount,
-            paymentsLeft = paymentAmount,
-            timer = timer,
-        }
-    })
-
-    SpawnVehicle(playerId, {
-        coords = coords,
-        vehicleId = vehicleId
-    })
-    financeTimer[target.PlayerData.source].hasFinanced = true
+    if SellShowroomVehicleTransact(src, target, vehiclePrice, downPayment, vehicle, coords, {
+        balance = balance,
+        payment = vehPaymentAmount,
+        paymentsLeft = paymentAmount,
+        timer = timer,
+    }) then
+        SetHasFinanced(target.PlayerData.source, true)
+    end
 end)
 
 ---@param downPayment number
@@ -326,36 +312,28 @@ RegisterNetEvent('qbx_vehicleshop:server:financeVehicle', function(downPayment, 
         return exports.qbx_core:Notify(src, locale('error.exceededmax'), 'error')
     end
 
-    if not RemoveMoney(src, downPayment, 'vehicle-financed-in-showroom') then
+    local success, currencyType = RemoveMoney(src, downPayment, 'vehicle-financed-in-showroom')
+    if not success then
         return exports.qbx_core:Notify(src, locale('error.notenoughmoney'), 'error')
     end
 
     local balance, vehPaymentAmount = calculateFinance(vehiclePrice, downPayment, paymentAmount)
-    local citizenId = player.PlayerData.citizenid
     local timer = (config.finance.paymentInterval * 60) + math.floor((os.time() - timerData.time) / 60)
 
-    local vehicleId = financeStorage.insertVehicleEntityWithFinance({
-        insertVehicleEntityRequest = {
-            citizenId = citizenId,
-            model = vehicle,
-        },
-
-        vehicleFinance = {
+    if DeliverVehicle(player, {
+        model = vehicle,
+        coords = coords,
+        amount = downPayment,
+        currencyType = currencyType,
+        finance = {
             balance = balance,
             payment = vehPaymentAmount,
             paymentsLeft = paymentAmount,
             timer = timer,
-        }
-    })
-
-    exports.qbx_core:Notify(src, locale('success.purchased'), 'success')
-
-    SpawnVehicle(src, {
-        coords = coords,
-        vehicleId = vehicleId
-    })
-
-    financeTimer[src].hasFinanced = true
+        },
+    }) then
+        SetHasFinanced(src, true)
+    end
 end)
 
 ---@param source number
