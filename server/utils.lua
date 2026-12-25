@@ -200,6 +200,7 @@ function DeliverVehicle(buyer, purchase)
             balance = purchase.finance.balance
         end
 
+        if exports.qbx_core:GetPlayer(src) then exports.qbx_core:Save(src) end
         exports.qbx_core:Notify(src, locale('success.purchased'), 'success')
 
         return SpawnVehicle(src, {
