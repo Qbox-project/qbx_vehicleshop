@@ -644,7 +644,7 @@ CreateThread(function()
                     {
                         name = 'showFinanceMenu',
                         icon = 'fas fa-money-check',
-                        label = locale('menus.finance_menu'),
+                        label = locale('menus.target_showFinanceMenu'),
                         onSelect = function()
                             showFinancedVehiclesMenu()
                         end
