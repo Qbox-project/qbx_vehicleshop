@@ -349,6 +349,20 @@ local function completeTransfer(transfer)
     if not PayCharacter(seller, currencyType, amount, 'vehicle-sold-to-player') and financeStorage.transferVehicle(vehicleId, state, buyer, seller) then return refund() end
 end
 
+---Tells the seller if the buyer declines, leaves or does not answer in time.
+---@param sellerId integer
+---@param buyerId integer
+---@param question string callback name
+---@param ... any
+---@return boolean isAccepted
+local function askBuyer(sellerId, buyerId, question, ...)
+    local hasAnswered, answer = pcall(lib.callback.await, question, buyerId, ...)
+    if hasAnswered and (answer == true or answer == 'confirm') then return true end
+
+    exports.qbx_core:Notify(sellerId, locale(hasAnswered and 'error.buyerdeclined' or 'error.buyer_no_answer'), 'error')
+    return false
+end
+
 -- Transfer vehicle to player in passenger seat
 lib.addCommand('transfervehicle', {
     help = locale('general.command_transfervehicle'),
@@ -440,51 +454,40 @@ lib.addCommand('transfervehicle', {
         saleTimeout[source] = false
     end)
 
-    if financeData then
-        local confirmFinance = lib.callback.await('qbx_vehicleshop:client:confirmFinance', buyerId, financeData)
-        if confirmFinance ~= 'confirm' then
-            return exports.qbx_core:Notify(source, locale('error.buyerdeclined'), 'error')
+    if financeData and not askBuyer(source, buyerId, 'qbx_vehicleshop:client:confirmFinance', financeData) then return end
+    if not askBuyer(source, buyerId, 'qbx_vehicleshop:client:confirmTrade', model, sellAmount) then return end
+
+    local errorKey = completeTransfer({
+        sellerSource = source,
+        sellerCitizenId = row.citizenid,
+        buyerSource = buyerId,
+        buyerCitizenId = targetcid,
+        amount = sellAmount,
+        row = row,
+        finance = financeData,
+        vehicle = vehicle,
+        model = model,
+        plate = plate,
+    })
+    if errorKey then
+        exports.qbx_core:Notify(source, locale(errorKey), 'error')
+        if errorKey == 'error.sale_changed' then
+            exports.qbx_core:Notify(buyerId, locale(errorKey), 'error')
         end
+        return
     end
 
-    lib.callback('qbx_vehicleshop:client:confirmTrade', buyerId, function(approved)
-        if not approved then
-            exports.qbx_core:Notify(source, locale('error.buyerdeclined'), 'error')
-            return
-        end
+    local sellerMessage = sellAmount > 0 and locale('success.soldfor') .. lib.math.groupdigits(sellAmount) or locale('success.gifted')
+    local buyerMessage = sellAmount > 0 and locale('success.boughtfor') .. lib.math.groupdigits(sellAmount) or locale('success.received_gift')
 
-        local errorKey = completeTransfer({
-            sellerSource = source,
-            sellerCitizenId = row.citizenid,
-            buyerSource = buyerId,
-            buyerCitizenId = targetcid,
-            amount = sellAmount,
-            row = row,
-            finance = financeData,
-            vehicle = vehicle,
-            model = model,
-            plate = plate,
-        })
-        if errorKey then
-            exports.qbx_core:Notify(source, locale(errorKey), 'error')
-            if errorKey == 'error.sale_changed' then
-                exports.qbx_core:Notify(buyerId, locale(errorKey), 'error')
-            end
-            return
-        end
+    exports.qbx_core:Notify(source, sellerMessage, 'success')
+    exports.qbx_core:Notify(buyerId, buyerMessage, 'success')
+    if isFinanced then
+        SetHasFinanced(buyerId, true)
+        financeStorage.updateVehicleEntityFinanceTime((paymentDueAt - os.time()) // 60 + GetFinanceSessionTime(buyerId), vehicleId)
+    end
 
-        local sellerMessage = sellAmount > 0 and locale('success.soldfor') .. lib.math.groupdigits(sellAmount) or locale('success.gifted')
-        local buyerMessage = sellAmount > 0 and locale('success.boughtfor') .. lib.math.groupdigits(sellAmount) or locale('success.received_gift')
-
-        exports.qbx_core:Notify(source, sellerMessage, 'success')
-        exports.qbx_core:Notify(buyerId, buyerMessage, 'success')
-        if isFinanced then
-            SetHasFinanced(buyerId, true)
-            financeStorage.updateVehicleEntityFinanceTime((paymentDueAt - os.time()) // 60 + GetFinanceSessionTime(buyerId), vehicleId)
-        end
-
-        if DoesEntityExist(vehicle) then
-            config.giveKeys(buyerId, row.props.plate, vehicle)
-        end
-    end, model, sellAmount)
+    if DoesEntityExist(vehicle) then
+        config.giveKeys(buyerId, row.props.plate, vehicle)
+    end
 end)

@@ -22,6 +22,7 @@
         "financed": "This vehicle is financed",
         "payment_overdue": "Splátka za toto vozidlo je po splatnosti, proto ho nemůžeš prodat ani darovat",
         "buyerdeclined": "The player declined the transaction",
+        "buyer_no_answer": "Hráč na tvou nabídku neodpověděl",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "Prodej byl zrušen, protože se od nabídky něco změnilo",
         "delivery_failed": "Vozidlo se nepodařilo doručit",

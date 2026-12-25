@@ -22,6 +22,7 @@
         "financed": "Este veículo está financiado",
         "payment_overdue": "Um pagamento deste veículo está em atraso, por isso não o podes vender nem oferecer",
         "buyerdeclined": "O jogador recusou a transação",
+        "buyer_no_answer": "O jogador não respondeu à tua proposta",
         "selftransfer": "Não podes transferir para ti próprio",
         "sale_changed": "A venda foi cancelada porque algo mudou depois da proposta",
         "delivery_failed": "Não foi possível entregar o veículo",

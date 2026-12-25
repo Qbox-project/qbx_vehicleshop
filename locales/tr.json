@@ -22,6 +22,7 @@
     "financed": "Bu araç finanse edilmiş",
     "payment_overdue": "Bu aracın ödemesi gecikmiş, bu yüzden onu satamaz veya hediye edemezsin",
     "buyerdeclined": "Oyuncu işlemi reddetti",
+    "buyer_no_answer": "Oyuncu teklifine cevap vermedi",
     "selftransfer": "Kendine transfer yapamazsın",
     "sale_changed": "Tekliften sonra bir şeyler değiştiği için satış iptal edildi",
     "delivery_failed": "Araç teslim edilemedi",

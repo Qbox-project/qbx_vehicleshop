@@ -22,6 +22,7 @@
         "financed": "Ez a jármű hitelezett",
         "payment_overdue": "A jármű egyik törlesztőrészlete lejárt, ezért nem adhatod el és nem ajándékozhatod el",
         "buyerdeclined": "The player declined the transaction",
+        "buyer_no_answer": "A játékos nem válaszolt az ajánlatodra",
         "selftransfer": "You can't transfer to yourself",
         "sale_changed": "Az eladás megszakadt, mert az ajánlat óta valami megváltozott",
         "delivery_failed": "A járművet nem sikerült kiszállítani",
