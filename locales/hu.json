@@ -21,16 +21,16 @@
         "nofinanced": "Nincsen hitelezett járműved",
         "financed": "Ez a jármű hitelezett",
         "payment_overdue": "A jármű egyik törlesztőrészlete lejárt, ezért nem adhatod el és nem ajándékozhatod el",
-        "buyerdeclined": "The player declined the transaction",
+        "buyerdeclined": "A játékos elutasította az üzletet",
         "buyer_no_answer": "A játékos nem válaszolt az ajánlatodra",
-        "selftransfer": "You can't transfer to yourself",
+        "selftransfer": "Saját magadnak nem adhatod át a járművet",
         "sale_changed": "Az eladás megszakadt, mert az ajánlat óta valami megváltozott",
         "delivery_failed": "A járművet nem sikerült kiszállítani",
         "delivery_refunded": "A járművet nem sikerült kiszállítani, ezért visszakaptad a pénzed",
         "delivery_depot": "A járművet nem sikerült kiszállítani, de a tiéd. A lerakatban veheted át",
-        "sale_timeout": "Wait a while before trading your vehicle",
-        "notallowed": "You are not allowed to purchase this vehicle model",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "sale_timeout": "Várj egy kicsit, mielőtt eladnád a járművedet",
+        "notallowed": "Ezt a járműmodellt nem vásárolhatod meg",
+        "no_clear_spawn": "Nincs szabad hely a jármű számára."
     },
     "success": {
         "purchased": "Gratulálunk a vásárláshoz!",
@@ -88,8 +88,8 @@
         "command_transfervehicle": "Jármű eladása vagy elajándékozása",
         "command_transfervehicle_help": "Vásárló idéglenes aktív személyiszáma (ID)",
         "command_transfervehicle_amount": "Eladási ár (opcionális)",
-        "transfervehicle_confirm": "Confirm trade of %s %s for $ %s",
-        "financed_vehicle_header": "Warning: This vehicle is financed!",
-        "financed_vehicle_warning": "Balance: %s, Remaining Payments: %s, Next Payment Due: %s minutes"
+        "transfervehicle_confirm": "Adásvétel megerősítése: %s %s, ár: $ %s",
+        "financed_vehicle_header": "Figyelem: ez a jármű hitelezett!",
+        "financed_vehicle_warning": "Tartozás: %s, Hátralévő részletek: %s, Következő részlet esedékes: %s perc múlva"
     }
 }

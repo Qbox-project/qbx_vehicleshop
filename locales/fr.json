@@ -21,16 +21,16 @@
         "nofinanced": "Vous n'avez aucun véhicule financés",
         "financed": "Ce véhicule est financé",
         "payment_overdue": "Un paiement est en retard pour ce véhicule, vous ne pouvez donc ni le vendre ni le donner",
-        "buyerdeclined": "The player declined the transaction",
+        "buyerdeclined": "Le joueur a refusé la transaction",
         "buyer_no_answer": "Le joueur n'a pas répondu à votre offre",
         "selftransfer": "Vous ne pouvez pas transférer à vous-même",
         "sale_changed": "La vente a été annulée car quelque chose a changé depuis l'offre",
         "delivery_failed": "Le véhicule n'a pas pu être livré",
         "delivery_refunded": "Le véhicule n'a pas pu être livré, vous avez été remboursé",
         "delivery_depot": "Le véhicule n'a pas pu être livré, mais il vous appartient. Vous pouvez le récupérer à la fourrière",
-        "sale_timeout": "Wait a while before trading your vehicle",
-        "notallowed": "You are not allowed to purchase this vehicle model",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "sale_timeout": "Attendez un peu avant de céder votre véhicule",
+        "notallowed": "Vous n'êtes pas autorisé à acheter ce modèle de véhicule",
+        "no_clear_spawn": "Aucun emplacement libre trouvé pour le véhicule."
     },
     "success": {
         "purchased": "Félicitations sur votre achat!",
@@ -46,7 +46,7 @@
         "financed_header": "Véhicules Financés",
         "finance_txt": "Parcourez vos véhicules",
         "returnTestDrive_header": "Terminer le test",
-        "categories_header": "Categories",
+        "categories_header": "Catégories",
         "goback_header": "Retour",
         "veh_price": "Prix: $",
         "veh_platetxt": "Plaque: ",
@@ -88,8 +88,8 @@
         "command_transfervehicle": "Donner / Vendre véhicule",
         "command_transfervehicle_help": "ID du joueur",
         "command_transfervehicle_amount": "Montant de vente (optionnel)",
-        "transfervehicle_confirm": "Confirm trade of %s %s for $ %s",
-        "financed_vehicle_header": "Warning: This vehicle is financed!",
-        "financed_vehicle_warning": "Balance: %s, Remaining Payments: %s, Next Payment Due: %s minutes"
+        "transfervehicle_confirm": "Confirmer la cession de %s %s pour $ %s",
+        "financed_vehicle_header": "Attention: Ce véhicule est financé!",
+        "financed_vehicle_warning": "Solde restant: %s, Paiements restants: %s, Prochain paiement dans %s minutes"
     }
 }

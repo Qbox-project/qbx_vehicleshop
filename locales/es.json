@@ -21,16 +21,16 @@
         "nofinanced": "No tienes ningún vehículo financiado",
         "financed": "Este vehículo es financiado",
         "payment_overdue": "Este vehículo tiene un pago vencido, así que no puedes venderlo ni regalarlo",
-        "buyerdeclined": "The player declined the transaction",
+        "buyerdeclined": "El jugador rechazó la transacción",
         "buyer_no_answer": "El jugador no respondió a tu oferta",
-        "selftransfer": "You can't transfer to yourself",
+        "selftransfer": "No puedes transferirte el vehículo a ti mismo",
         "sale_changed": "La venta se canceló porque algo cambió después de la oferta",
         "delivery_failed": "No se pudo entregar el vehículo",
         "delivery_refunded": "No se pudo entregar el vehículo y se te ha devuelto el dinero",
         "delivery_depot": "No se pudo entregar el vehículo, pero es tuyo. Puedes recogerlo en el depósito",
-        "sale_timeout": "Wait a while before trading your vehicle",
-        "notallowed": "You are not allowed to purchase this vehicle model",
-        "no_clear_spawn": "No spawn area found for vehicle."
+        "sale_timeout": "Espera un poco antes de traspasar tu vehículo",
+        "notallowed": "No tienes permitido comprar este modelo de vehículo",
+        "no_clear_spawn": "No se encontró un lugar libre para el vehículo."
     },
     "success": {
         "purchased": "¡Felicidades por tu compra!",
@@ -46,7 +46,7 @@
         "financed_header": "Vehículos financiados",
         "finance_txt": "Navega tu colección de vehículos",
         "returnTestDrive_header": "Finalizar prueba de manejo",
-        "categories_header": "Categories",
+        "categories_header": "Categorías",
         "goback_header": "Ir atrás",
         "veh_price": "Precio: $",
         "veh_platetxt": "Placa: ",
@@ -61,7 +61,7 @@
         "submit_text": "Enviar",
         "test_header": "Prueba de manejo",
         "finance_header": "Financiar vehículo",
-        "owned_vehicles_header": "Owned Vehicles",
+        "owned_vehicles_header": "Vehículos propios",
         "swap_header": "Intercambiar vehículo",
         "swap_txt": "Cambiar el vehículo seleccionado por otro",
         "financesubmit_downpayment": "Monto de pago inicial - Min ",
@@ -88,8 +88,8 @@
         "command_transfervehicle": "Regalar o vender tu vehículo",
         "command_transfervehicle_help": "ID del comprador",
         "command_transfervehicle_amount": "Monto de venta (opcional)",
-        "transfervehicle_confirm": "Confirm trade of %s %s for $ %s",
-        "financed_vehicle_header": "Warning: This vehicle is financed!",
-        "financed_vehicle_warning": "Balance: %s, Remaining Payments: %s, Next Payment Due: %s minutes"
+        "transfervehicle_confirm": "Confirmar traspaso de %s %s por $ %s",
+        "financed_vehicle_header": "Advertencia: ¡Este vehículo está financiado!",
+        "financed_vehicle_warning": "Balance pendiente: %s, Pagos restantes: %s, Próximo pago en %s minutos"
     }
 }
