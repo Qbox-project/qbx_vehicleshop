@@ -234,7 +234,7 @@ function SellShowroomVehicleTransact(src, target, price, downPayment, vehicle, c
         return false
     end
 
-    local commission = lib.math.round(price * config.commissionRate)
+    local commission = qbx.math.round(price * config.commissionRate)
     PayCharacter(player.PlayerData.citizenid, 'bank', commission, 'vehicle-commission')
     exports.qbx_core:Notify(src, locale('success.earned_commission', lib.math.groupdigits(commission)), 'success')
 
