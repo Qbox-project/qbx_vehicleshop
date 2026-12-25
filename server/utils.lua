@@ -95,11 +95,30 @@ function PayCharacter(citizenid, currencyType, amount, reason)
         -- Core may still be saving the balance from before this payment
         Wait(1000)
         player = exports.qbx_core:GetPlayerByCitizenId(citizenid)
-        if not player then return financeStorage.addOfflineMoney(citizenid, currencyType, amount) end
     end
 
-    if config.addPlayerFunds(player, currencyType, amount, reason) == false then return false end
-    exports.qbx_core:Save(player.PlayerData.source)
+    local isPaid, result
+    if player then
+        local balance = player.PlayerData.money[currencyType]
+        isPaid, result = pcall(config.addPlayerFunds, player, currencyType, amount, reason)
+        if isPaid then
+            isPaid = result ~= false
+        else
+            -- A custom function can still fail after it has added the money
+            player = exports.qbx_core:GetPlayerByCitizenId(citizenid)
+            isPaid = player and player.PlayerData.money[currencyType] >= balance + amount
+            if isPaid then lib.print.error(('Paid $%s (%s) to character %s for %s, but addPlayerFunds failed afterwards: %s'):format(amount, currencyType, citizenid, reason, result)) end
+        end
+    else
+        isPaid = financeStorage.addOfflineMoney(citizenid, currencyType, amount)
+    end
+
+    if not isPaid then
+        lib.print.error(('Could not pay $%s (%s) to character %s for %s: %s'):format(amount, currencyType, citizenid, reason, result or 'refused'))
+        return false
+    end
+
+    if player then exports.qbx_core:Save(player.PlayerData.source) end
     return true
 end
 
@@ -205,8 +224,8 @@ function DeliverVehicle(buyer, purchase)
         end
     end
 
-    PayCharacter(citizenid, purchase.currencyType, purchase.amount, 'vehicle-delivery-refund')
-    exports.qbx_core:Notify(src, locale('error.delivery_refunded'), 'error')
+    local isRefunded = PayCharacter(citizenid, purchase.currencyType, purchase.amount, 'vehicle-delivery-refund')
+    exports.qbx_core:Notify(src, locale(isRefunded and 'error.delivery_refunded' or 'error.delivery_failed'), 'error')
 
     return false
 end
