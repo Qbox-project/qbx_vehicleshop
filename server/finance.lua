@@ -27,15 +27,17 @@ local function isAuthorizedSalesperson(source, shop)
 end
 
 ---Payments and checks of a player run one after another, so nobody pays for a vehicle that is being repossessed.
+---The database may never answer, so one of them holds up the others for 5 minutes at most.
 ---@param src number
 ---@param fn function
 ---@param ... any
 local function runExclusive(src, fn, ...)
-    while busyPlayers[src] do Wait(0) end
+    while busyPlayers[src] and GetGameTimer() - busyPlayers[src] < 300000 do Wait(0) end
 
-    busyPlayers[src] = true
+    local startedAt = GetGameTimer()
+    busyPlayers[src] = startedAt
     local success, err = pcall(fn, src, ...)
-    busyPlayers[src] = nil
+    if busyPlayers[src] == startedAt then busyPlayers[src] = nil end
     if not success then lib.print.error(err) end
 end
 
