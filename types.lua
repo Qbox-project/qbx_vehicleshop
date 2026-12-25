@@ -33,6 +33,7 @@
 ---@field paymentamount number
 ---@field paymentsleft integer
 ---@field financetime number
+---@field timer integer? minutes until the next payment is due
 
 ---A `vehicle_financing` row joined with its corresponding `player_vehicles` row.
 ---@class JoinedVehicleFinancingEntity : VehicleFinancingEntity

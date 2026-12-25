@@ -604,7 +604,7 @@ end
 lib.callback.register('qbx_vehicleshop:client:confirmFinance', function(financeData)
     local alert = lib.alertDialog({
         header = locale('general.financed_vehicle_header'),
-        content = locale('general.financed_vehicle_warning', lib.math.groupdigits(financeData.balance), lib.math.groupdigits(financeData.paymentamount), financeData.timer),
+        content = locale('general.financed_vehicle_warning', lib.math.groupdigits(financeData.balance), financeData.paymentsleft, financeData.timer),
         centered = true,
         cancel = true,
         labels = {
