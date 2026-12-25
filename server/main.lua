@@ -295,6 +295,16 @@ local function isTransferValid(transfer)
     return #(GetEntityCoords(GetPlayerPed(transfer.sellerSource)) - GetEntityCoords(GetPlayerPed(transfer.buyerSource))) <= 5.0
 end
 
+---@param row PlayerVehicle
+---@param model integer
+---@return boolean
+local function isStoredModel(row, model)
+    local stored = tostring(row.modelName or row.props?.model)
+    -- Some scripts store the hash of the model instead of its name
+    local hash = math.tointeger(tonumber(stored))
+    return joaat(stored) == model or hash ~= nil and hash & 0xFFFFFFFF == model & 0xFFFFFFFF
+end
+
 ---Changes the owner unless the vehicle changed since the offer or a changeVehicleOwner hook refuses it.
 ---@param vehicleId integer
 ---@param state integer
@@ -428,7 +438,8 @@ lib.addCommand('transfervehicle', {
         return exports.qbx_core:Notify(source, locale('error.financed'), 'error')
     end
 
-    if row.citizenid ~= player.PlayerData.citizenid then
+    local model = GetEntityModel(vehicle)
+    if row.citizenid ~= player.PlayerData.citizenid or not isStoredModel(row, model) then
         return exports.qbx_core:Notify(source, locale('error.notown'), 'error')
     end
 
@@ -448,7 +459,7 @@ lib.addCommand('transfervehicle', {
     end
 
     local targetcid = target.PlayerData.citizenid
-    local model, plate = GetEntityModel(vehicle), GetVehicleNumberPlateText(vehicle)
+    local plate = GetVehicleNumberPlateText(vehicle)
 
     saleTimeout[source] = true
 
